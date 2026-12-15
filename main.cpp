@@ -43,6 +43,26 @@ void least_multiple() {
     (void)lcm;
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void min_of_two() {
+    int a = 33, b = 57;
+    int m = (a < b) ? a : b;
+    (void)m;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -52,7 +72,10 @@ int main() {
     digit_product();
     vector_reverse();
     least_multiple();
+    text_contains();
+    min_of_two();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
 }
