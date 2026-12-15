@@ -41,6 +41,28 @@ void min_of_two() {
     (void)m;
 }
 
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -50,8 +72,11 @@ int main() {
     vector_reverse();
     text_contains();
     min_of_two();
+    digit_product();
+    least_multiple();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
