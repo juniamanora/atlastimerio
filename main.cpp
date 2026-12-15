@@ -11,16 +11,6 @@ void reverse_digits() {
     (void)reversed;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -29,18 +19,6 @@ void vector_reverse() {
     std::vector<int> rev;
     for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
     (void)rev;
-}
-
-void least_multiple() {
-    int a = 6, b = 8;
-    int x = a, y = b;
-    while (y != 0) {
-        int t = x % y;
-        x = y;
-        y = t;
-    }
-    int lcm = a / x * b;
-    (void)lcm;
 }
 
 void text_contains() {
@@ -69,13 +47,12 @@ extern "C" void golden_ember();
 
 int main() {
     reverse_digits();
-    digit_product();
     vector_reverse();
-    least_multiple();
     text_contains();
     min_of_two();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
 }
