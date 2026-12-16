@@ -84,6 +84,19 @@ void vector_max() {
     (void)best;
 }
 
+void integer_power() {
+    int base = 2, exp = 8;
+    int power = 1;
+    for (int i = 0; i < exp; ++i) power *= base;
+    (void)power;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -97,8 +110,11 @@ int main() {
     least_multiple();
     swap_values();
     vector_max();
+    integer_power();
+    double_value();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
