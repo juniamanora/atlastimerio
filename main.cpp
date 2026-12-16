@@ -63,6 +63,27 @@ void least_multiple() {
     (void)lcm;
 }
 
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
+void vector_max() {
+    std::vector<int> values;
+    values.push_back(11);
+    values.push_back(29);
+    values.push_back(7);
+    int best = values[0];
+    for (std::size_t i = 1; i < values.size(); ++i) {
+        if (values[i] > best) best = values[i];
+    }
+    (void)best;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -74,8 +95,11 @@ int main() {
     min_of_two();
     digit_product();
     least_multiple();
+    swap_values();
+    vector_max();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
