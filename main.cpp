@@ -135,6 +135,22 @@ void count_vowels() {
     (void)vowels;
 }
 
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
+void greatest_divisor() {
+    int a = 48, b = 18;
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    (void)a;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -155,8 +171,11 @@ int main() {
     arithmetic_sum();
     least_multiple();
     count_vowels();
+    text_length();
+    greatest_divisor();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
