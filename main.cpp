@@ -51,18 +51,6 @@ void digit_product() {
     (void)product;
 }
 
-void least_multiple() {
-    int a = 6, b = 8;
-    int x = a, y = b;
-    while (y != 0) {
-        int t = x % y;
-        x = y;
-        y = t;
-    }
-    int lcm = a / x * b;
-    (void)lcm;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -135,7 +123,6 @@ int main() {
     text_contains();
     min_of_two();
     digit_product();
-    least_multiple();
     swap_values();
     vector_max();
     integer_power();
@@ -146,6 +133,7 @@ int main() {
     arithmetic_sum();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
