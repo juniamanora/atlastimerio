@@ -158,6 +158,34 @@ void sum_range() {
     (void)acc;
 }
 
+void classify_vector_octant() {
+    int vx = -3, vy = 7;
+    int ax = vx < 0 ? -vx : vx;
+    int ay = vy < 0 ? -vy : vy;
+    bool steep = ay > ax;
+    int octant;
+    if (vx >= 0 && vy >= 0) octant = steep ? 1 : 0;
+    else if (vx < 0 && vy >= 0) octant = steep ? 2 : 3;
+    else if (vx < 0 && vy < 0) octant = steep ? 5 : 4;
+    else octant = steep ? 6 : 7;
+    int result = octant;
+    (void)result;
+}
+
+void unpack_word_into_flags() {
+    unsigned int packed = 0b1011010011u;
+    std::vector<int> flags;
+    for (unsigned int bit = 0; bit < 10u; ++bit) {
+        flags.push_back(static_cast<int>((packed >> bit) & 1u));
+    }
+    std::string pattern;
+    for (std::size_t i = flags.size(); i > 0; --i) {
+        pattern += flags[i - 1] ? '1' : '0';
+    }
+    std::size_t result = pattern.size() + flags.size();
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -182,8 +210,11 @@ int main() {
     count_down();
     count_zeros();
     sum_range();
+    classify_vector_octant();
+    unpack_word_into_flags();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
