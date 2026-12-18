@@ -113,18 +113,6 @@ void arithmetic_sum() {
     (void)total;
 }
 
-void least_multiple() {
-    int a = 6, b = 8;
-    int x = a, y = b;
-    while (y != 0) {
-        int t = x % y;
-        x = y;
-        y = t;
-    }
-    int lcm = a / x * b;
-    (void)lcm;
-}
-
 void count_vowels() {
     std::string text = "prism bridge";
     int vowels = 0;
@@ -182,7 +170,6 @@ int main() {
     triangular_number();
     balanced_sum();
     arithmetic_sum();
-    least_multiple();
     count_vowels();
     text_length();
     greatest_divisor();
@@ -190,6 +177,7 @@ int main() {
     count_zeros();
     hidden_maple();
     golden_ember();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
