@@ -182,6 +182,34 @@ void project_matrix_onto_diagonal_bands() {
     (void)result;
 }
 
+void merge_bits_with_mask() {
+    unsigned int x = 0xAAAAAAAAu;
+    unsigned int y = 0x55555555u;
+    unsigned int mask = 0x0F0F0F0Fu;
+    unsigned int merged = x ^ ((x ^ y) & mask);
+    int from_y = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
+            ++from_y;
+        }
+    }
+    unsigned int result = merged;
+    (void)from_y;
+    (void)result;
+}
+
+void add_saturated_bytes() {
+    unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
+    unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
+    unsigned int total = 0u;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int sum = samples_a[i] + samples_b[i];
+        total += sum > 255u ? 255u : sum;
+    }
+    unsigned int result = total;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -206,6 +234,8 @@ int main() {
     unpack_word_into_flags();
     binary_insertion_sort();
     project_matrix_onto_diagonal_bands();
+    merge_bits_with_mask();
+    add_saturated_bytes();
     hidden_maple();
     golden_ember();
     return frost_cove();
