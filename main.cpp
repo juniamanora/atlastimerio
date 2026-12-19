@@ -50,13 +50,6 @@ void swap_values() {
     (void)b;
 }
 
-void integer_power() {
-    int base = 2, exp = 8;
-    int power = 1;
-    for (int i = 0; i < exp; ++i) power *= base;
-    (void)power;
-}
-
 void double_value() {
     int x = 21;
     int doubled = x * 2;
@@ -121,13 +114,6 @@ void count_down() {
     int acc = 0;
     for (int i = 8; i > 0; --i) acc += i;
     (void)acc;
-}
-
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
 }
 
 void sum_range() {
@@ -206,7 +192,6 @@ int main() {
     text_contains();
     min_of_two();
     swap_values();
-    integer_power();
     double_value();
     pick_max();
     triangular_number();
@@ -216,7 +201,6 @@ int main() {
     text_length();
     greatest_divisor();
     count_down();
-    count_zeros();
     sum_range();
     classify_vector_octant();
     unpack_word_into_flags();
