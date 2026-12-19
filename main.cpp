@@ -41,16 +41,6 @@ void min_of_two() {
     (void)m;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -58,18 +48,6 @@ void swap_values() {
     b = tmp;
     (void)a;
     (void)b;
-}
-
-void vector_max() {
-    std::vector<int> values;
-    values.push_back(11);
-    values.push_back(29);
-    values.push_back(7);
-    int best = values[0];
-    for (std::size_t i = 1; i < values.size(); ++i) {
-        if (values[i] > best) best = values[i];
-    }
-    (void)best;
 }
 
 void integer_power() {
@@ -227,9 +205,7 @@ int main() {
     vector_reverse();
     text_contains();
     min_of_two();
-    digit_product();
     swap_values();
-    vector_max();
     integer_power();
     double_value();
     pick_max();
