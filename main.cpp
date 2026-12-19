@@ -186,6 +186,38 @@ void unpack_word_into_flags() {
     (void)result;
 }
 
+void binary_insertion_sort() {
+    int data[9] = {31, 12, 25, 4, 18, 40, 7, 22, 15};
+    for (int i = 1; i < 9; ++i) {
+        int key = data[i];
+        int lo = 0, hi = i;
+        while (lo < hi) {
+            int mid = (lo + hi) / 2;
+            if (data[mid] <= key) lo = mid + 1;
+            else hi = mid;
+        }
+        for (int j = i; j > lo; --j) data[j] = data[j - 1];
+        data[lo] = key;
+    }
+    int rank_weighted = data[0] - data[8];
+    (void)rank_weighted;
+}
+
+void project_matrix_onto_diagonal_bands() {
+    int m[5][5];
+    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
+    int bandwidth = 1;
+    int kept_sum = 0, dropped = 0;
+    for (int r = 0; r < 5; ++r)
+        for (int c = 0; c < 5; ++c) {
+            int distance = r - c;
+            if (distance < 0) distance = -distance;
+            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
+        }
+    int result = kept_sum * 100 + dropped;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -212,22 +244,9 @@ int main() {
     sum_range();
     classify_vector_octant();
     unpack_word_into_flags();
+    binary_insertion_sort();
+    project_matrix_onto_diagonal_bands();
     hidden_maple();
     golden_ember();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
-    return frost_cove();
     return frost_cove();
 }
