@@ -35,12 +35,6 @@ void text_contains() {
     (void)found;
 }
 
-void min_of_two() {
-    int a = 33, b = 57;
-    int m = (a < b) ? a : b;
-    (void)m;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -167,21 +161,6 @@ void binary_insertion_sort() {
     (void)rank_weighted;
 }
 
-void project_matrix_onto_diagonal_bands() {
-    int m[5][5];
-    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
-    int bandwidth = 1;
-    int kept_sum = 0, dropped = 0;
-    for (int r = 0; r < 5; ++r)
-        for (int c = 0; c < 5; ++c) {
-            int distance = r - c;
-            if (distance < 0) distance = -distance;
-            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
-        }
-    int result = kept_sum * 100 + dropped;
-    (void)result;
-}
-
 void add_saturated_bytes() {
     unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
     unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
@@ -202,7 +181,6 @@ int main() {
     reverse_digits();
     vector_reverse();
     text_contains();
-    min_of_two();
     swap_values();
     double_value();
     pick_max();
@@ -217,7 +195,6 @@ int main() {
     classify_vector_octant();
     unpack_word_into_flags();
     binary_insertion_sort();
-    project_matrix_onto_diagonal_bands();
     add_saturated_bytes();
     hidden_maple();
     golden_ember();
