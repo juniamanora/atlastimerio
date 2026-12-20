@@ -88,12 +88,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void text_length() {
-    std::string text = "cascade";
-    std::size_t n = text.size();
-    (void)n;
-}
-
 void greatest_divisor() {
     int a = 48, b = 18;
     while (b != 0) {
@@ -188,7 +182,6 @@ int main() {
     balanced_sum();
     arithmetic_sum();
     count_vowels();
-    text_length();
     greatest_divisor();
     count_down();
     sum_range();
