@@ -182,22 +182,6 @@ void project_matrix_onto_diagonal_bands() {
     (void)result;
 }
 
-void merge_bits_with_mask() {
-    unsigned int x = 0xAAAAAAAAu;
-    unsigned int y = 0x55555555u;
-    unsigned int mask = 0x0F0F0F0Fu;
-    unsigned int merged = x ^ ((x ^ y) & mask);
-    int from_y = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
-            ++from_y;
-        }
-    }
-    unsigned int result = merged;
-    (void)from_y;
-    (void)result;
-}
-
 void add_saturated_bytes() {
     unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
     unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
@@ -234,7 +218,6 @@ int main() {
     unpack_word_into_flags();
     binary_insertion_sort();
     project_matrix_onto_diagonal_bands();
-    merge_bits_with_mask();
     add_saturated_bytes();
     hidden_maple();
     golden_ember();
