@@ -146,37 +146,6 @@ void add_saturated_bytes() {
     (void)result;
 }
 
-void project_matrix_onto_diagonal_bands() {
-    int m[5][5];
-    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
-    int bandwidth = 1;
-    int kept_sum = 0, dropped = 0;
-    for (int r = 0; r < 5; ++r)
-        for (int c = 0; c < 5; ++c) {
-            int distance = r - c;
-            if (distance < 0) distance = -distance;
-            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
-        }
-    int result = kept_sum * 100 + dropped;
-    (void)result;
-}
-
-void merge_bits_with_mask() {
-    unsigned int x = 0xAAAAAAAAu;
-    unsigned int y = 0x55555555u;
-    unsigned int mask = 0x0F0F0F0Fu;
-    unsigned int merged = x ^ ((x ^ y) & mask);
-    int from_y = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
-            ++from_y;
-        }
-    }
-    unsigned int result = merged;
-    (void)from_y;
-    (void)result;
-}
-
 void compute_even_parity_per_byte() {
     std::string data = "Parity!";
     std::vector<unsigned int> with_parity;
@@ -228,8 +197,6 @@ int main() {
     unpack_word_into_flags();
     binary_insertion_sort();
     add_saturated_bytes();
-    project_matrix_onto_diagonal_bands();
-    merge_bits_with_mask();
     compute_even_parity_per_byte();
     multiply_string_by_digit();
     hidden_maple();
