@@ -177,6 +177,37 @@ void merge_bits_with_mask() {
     (void)result;
 }
 
+void compute_even_parity_per_byte() {
+    std::string data = "Parity!";
+    std::vector<unsigned int> with_parity;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch) & 0x7Fu;
+        unsigned int ones = 0u;
+        for (unsigned int v = byte; v != 0u; v >>= 1) ones += v & 1u;
+        with_parity.push_back(byte | ((ones & 1u) << 7));
+    }
+    unsigned int checksum = 0u;
+    for (unsigned int b : with_parity) checksum = checksum * 3u + b;
+    unsigned int result = checksum;
+    (void)result;
+}
+
+void multiply_string_by_digit() {
+    std::string number = "99999999999999999999";
+    int factor = 7;
+    std::string product;
+    int carry = 0;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int prod = (number[i - 1] - '0') * factor + carry;
+        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
+        carry = prod / 10;
+    }
+    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
+    int digit_sum = 0;
+    for (char c : product) digit_sum += c - '0';
+    (void)digit_sum;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -199,6 +230,8 @@ int main() {
     add_saturated_bytes();
     project_matrix_onto_diagonal_bands();
     merge_bits_with_mask();
+    compute_even_parity_per_byte();
+    multiply_string_by_digit();
     hidden_maple();
     golden_ember();
     return frost_cove();
