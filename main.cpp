@@ -21,20 +21,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void text_contains() {
-    std::string text = "hidden harbor";
-    std::string part = "harbor";
-    bool found = false;
-    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
-        bool match = true;
-        for (std::size_t j = 0; j < part.size(); ++j) {
-            if (text[i + j] != part[j]) { match = false; break; }
-        }
-        if (match) { found = true; break; }
-    }
-    (void)found;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -62,13 +48,6 @@ void triangular_number() {
     int n = 12;
     int tri = n * (n + 1) / 2;
     (void)tri;
-}
-
-void balanced_sum() {
-    int left = 1 + 2 + 3;
-    int right = 4 + 2;
-    bool balanced = (left == right);
-    (void)balanced;
 }
 
 void arithmetic_sum() {
@@ -174,12 +153,10 @@ extern "C" void golden_ember();
 int main() {
     reverse_digits();
     vector_reverse();
-    text_contains();
     swap_values();
     double_value();
     pick_max();
     triangular_number();
-    balanced_sum();
     arithmetic_sum();
     count_vowels();
     greatest_divisor();
