@@ -57,22 +57,6 @@ void count_vowels() {
     (void)vowels;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
-void count_down() {
-    int acc = 0;
-    for (int i = 8; i > 0; --i) acc += i;
-    (void)acc;
-}
-
 void sum_range() {
     int acc = 0;
     for (int i = 10; i <= 20; ++i) acc += i;
@@ -163,8 +147,6 @@ int main() {
     triangular_number();
     arithmetic_sum();
     count_vowels();
-    greatest_divisor();
-    count_down();
     sum_range();
     classify_vector_octant();
     unpack_word_into_flags();
