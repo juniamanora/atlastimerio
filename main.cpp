@@ -1,16 +1,6 @@
 #include <string>
 #include <vector>
 
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -161,28 +151,11 @@ void compute_even_parity_per_byte() {
     (void)result;
 }
 
-void multiply_string_by_digit() {
-    std::string number = "99999999999999999999";
-    int factor = 7;
-    std::string product;
-    int carry = 0;
-    for (std::size_t i = number.size(); i > 0; --i) {
-        int prod = (number[i - 1] - '0') * factor + carry;
-        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
-        carry = prod / 10;
-    }
-    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
-    int digit_sum = 0;
-    for (char c : product) digit_sum += c - '0';
-    (void)digit_sum;
-}
-
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
 
 int main() {
-    reverse_digits();
     vector_reverse();
     swap_values();
     double_value();
@@ -198,7 +171,6 @@ int main() {
     binary_insertion_sort();
     add_saturated_bytes();
     compute_even_parity_per_byte();
-    multiply_string_by_digit();
     hidden_maple();
     golden_ember();
     return frost_cove();
