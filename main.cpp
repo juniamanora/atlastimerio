@@ -135,6 +135,37 @@ void compute_even_parity_per_byte() {
     (void)result;
 }
 
+void project_matrix_onto_diagonal_bands() {
+    int m[5][5];
+    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
+    int bandwidth = 1;
+    int kept_sum = 0, dropped = 0;
+    for (int r = 0; r < 5; ++r)
+        for (int c = 0; c < 5; ++c) {
+            int distance = r - c;
+            if (distance < 0) distance = -distance;
+            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
+        }
+    int result = kept_sum * 100 + dropped;
+    (void)result;
+}
+
+void merge_bits_with_mask() {
+    unsigned int x = 0xAAAAAAAAu;
+    unsigned int y = 0x55555555u;
+    unsigned int mask = 0x0F0F0F0Fu;
+    unsigned int merged = x ^ ((x ^ y) & mask);
+    int from_y = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
+            ++from_y;
+        }
+    }
+    unsigned int result = merged;
+    (void)from_y;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -153,6 +184,8 @@ int main() {
     binary_insertion_sort();
     add_saturated_bytes();
     compute_even_parity_per_byte();
+    project_matrix_onto_diagonal_bands();
+    merge_bits_with_mask();
     hidden_maple();
     golden_ember();
     return frost_cove();
