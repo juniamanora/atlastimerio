@@ -166,6 +166,35 @@ void merge_bits_with_mask() {
     (void)result;
 }
 
+void multiply_string_by_digit() {
+    std::string number = "99999999999999999999";
+    int factor = 7;
+    std::string product;
+    int carry = 0;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int prod = (number[i - 1] - '0') * factor + carry;
+        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
+        carry = prod / 10;
+    }
+    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
+    int digit_sum = 0;
+    for (char c : product) digit_sum += c - '0';
+    (void)digit_sum;
+}
+
+void find_missing_number_xor() {
+    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
+    int xor_all = 0;
+    for (int i = 0; i <= 8; ++i) xor_all ^= i;
+    for (int p : present) xor_all ^= p;
+    int sum_expected = 8 * 9 / 2;
+    int sum_actual = 0;
+    for (int p : present) sum_actual += p;
+    bool consistent = (xor_all == sum_expected - sum_actual);
+    (void)xor_all;
+    (void)consistent;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -186,6 +215,8 @@ int main() {
     compute_even_parity_per_byte();
     project_matrix_onto_diagonal_bands();
     merge_bits_with_mask();
+    multiply_string_by_digit();
+    find_missing_number_xor();
     hidden_maple();
     golden_ember();
     return frost_cove();
