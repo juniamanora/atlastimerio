@@ -150,22 +150,6 @@ void project_matrix_onto_diagonal_bands() {
     (void)result;
 }
 
-void merge_bits_with_mask() {
-    unsigned int x = 0xAAAAAAAAu;
-    unsigned int y = 0x55555555u;
-    unsigned int mask = 0x0F0F0F0Fu;
-    unsigned int merged = x ^ ((x ^ y) & mask);
-    int from_y = 0;
-    for (int bit = 0; bit < 32; ++bit) {
-        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
-            ++from_y;
-        }
-    }
-    unsigned int result = merged;
-    (void)from_y;
-    (void)result;
-}
-
 void multiply_string_by_digit() {
     std::string number = "99999999999999999999";
     int factor = 7;
@@ -180,19 +164,6 @@ void multiply_string_by_digit() {
     int digit_sum = 0;
     for (char c : product) digit_sum += c - '0';
     (void)digit_sum;
-}
-
-void find_missing_number_xor() {
-    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
-    int xor_all = 0;
-    for (int i = 0; i <= 8; ++i) xor_all ^= i;
-    for (int p : present) xor_all ^= p;
-    int sum_expected = 8 * 9 / 2;
-    int sum_actual = 0;
-    for (int p : present) sum_actual += p;
-    bool consistent = (xor_all == sum_expected - sum_actual);
-    (void)xor_all;
-    (void)consistent;
 }
 
 void push_max_binary_heap() {
@@ -247,9 +218,7 @@ int main() {
     add_saturated_bytes();
     compute_even_parity_per_byte();
     project_matrix_onto_diagonal_bands();
-    merge_bits_with_mask();
     multiply_string_by_digit();
-    find_missing_number_xor();
     push_max_binary_heap();
     count_balanced_parentheses();
     hidden_maple();
