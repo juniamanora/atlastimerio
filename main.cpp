@@ -151,39 +151,6 @@ void multiply_string_by_digit() {
     (void)digit_sum;
 }
 
-void push_max_binary_heap() {
-    std::vector<int> heap;
-    for (int value : {4, 10, 3, 5, 1, 15, 12}) {
-        heap.push_back(value);
-        std::size_t i = heap.size() - 1;
-        while (i > 0) {
-            std::size_t parent = (i - 1) / 2;
-            if (heap[parent] >= heap[i]) break;
-            std::swap(heap[parent], heap[i]);
-            i = parent;
-        }
-    }
-    int result = heap[0] * 100 + heap[1] * 10 + heap[2];
-    (void)result;
-}
-
-void count_balanced_parentheses() {
-    int pairs = 4;
-    std::vector<std::string> level = {""};
-    for (int step = 0; step < 2 * pairs; ++step) {
-        std::vector<std::string> next;
-        for (const std::string& s : level) {
-            int balance = 0;
-            for (char c : s) balance += (c == '(') ? 1 : -1;
-            if (static_cast<int>(s.size()) - balance < pairs * 2 - static_cast<int>(s.size())) next.push_back(s + '(');
-            if (balance > 0) next.push_back(s + ')');
-        }
-        level.swap(next);
-    }
-    std::size_t dyck_words = level.size();
-    (void)dyck_words;
-}
-
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -203,8 +170,6 @@ int main() {
     add_saturated_bytes();
     compute_even_parity_per_byte();
     multiply_string_by_digit();
-    push_max_binary_heap();
-    count_balanced_parentheses();
     hidden_maple();
     golden_ember();
     return frost_cove();
