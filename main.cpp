@@ -135,21 +135,6 @@ void compute_even_parity_per_byte() {
     (void)result;
 }
 
-void project_matrix_onto_diagonal_bands() {
-    int m[5][5];
-    for (int r = 0; r < 5; ++r) for (int c = 0; c < 5; ++c) m[r][c] = r * 5 + c + 1;
-    int bandwidth = 1;
-    int kept_sum = 0, dropped = 0;
-    for (int r = 0; r < 5; ++r)
-        for (int c = 0; c < 5; ++c) {
-            int distance = r - c;
-            if (distance < 0) distance = -distance;
-            if (distance <= bandwidth) kept_sum += m[r][c]; else dropped++;
-        }
-    int result = kept_sum * 100 + dropped;
-    (void)result;
-}
-
 void multiply_string_by_digit() {
     std::string number = "99999999999999999999";
     int factor = 7;
@@ -217,7 +202,6 @@ int main() {
     binary_insertion_sort();
     add_saturated_bytes();
     compute_even_parity_per_byte();
-    project_matrix_onto_diagonal_bands();
     multiply_string_by_digit();
     push_max_binary_heap();
     count_balanced_parentheses();
