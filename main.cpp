@@ -63,20 +63,6 @@ void sum_range() {
     (void)acc;
 }
 
-void classify_vector_octant() {
-    int vx = -3, vy = 7;
-    int ax = vx < 0 ? -vx : vx;
-    int ay = vy < 0 ? -vy : vy;
-    bool steep = ay > ax;
-    int octant;
-    if (vx >= 0 && vy >= 0) octant = steep ? 1 : 0;
-    else if (vx < 0 && vy >= 0) octant = steep ? 2 : 3;
-    else if (vx < 0 && vy < 0) octant = steep ? 5 : 4;
-    else octant = steep ? 6 : 7;
-    int result = octant;
-    (void)result;
-}
-
 void unpack_word_into_flags() {
     unsigned int packed = 0b1011010011u;
     std::vector<int> flags;
@@ -135,22 +121,6 @@ void compute_even_parity_per_byte() {
     (void)result;
 }
 
-void multiply_string_by_digit() {
-    std::string number = "99999999999999999999";
-    int factor = 7;
-    std::string product;
-    int carry = 0;
-    for (std::size_t i = number.size(); i > 0; --i) {
-        int prod = (number[i - 1] - '0') * factor + carry;
-        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
-        carry = prod / 10;
-    }
-    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
-    int digit_sum = 0;
-    for (char c : product) digit_sum += c - '0';
-    (void)digit_sum;
-}
-
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -164,12 +134,10 @@ int main() {
     arithmetic_sum();
     count_vowels();
     sum_range();
-    classify_vector_octant();
     unpack_word_into_flags();
     binary_insertion_sort();
     add_saturated_bytes();
     compute_even_parity_per_byte();
-    multiply_string_by_digit();
     hidden_maple();
     golden_ember();
     return frost_cove();
