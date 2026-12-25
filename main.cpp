@@ -26,14 +26,6 @@ void double_value() {
     (void)doubled;
 }
 
-void pick_max() {
-    int a = 17, b = 42, c = 8;
-    int m = a;
-    if (b > m) m = b;
-    if (c > m) m = c;
-    (void)m;
-}
-
 void triangular_number() {
     int n = 12;
     int tri = n * (n + 1) / 2;
@@ -55,12 +47,6 @@ void count_vowels() {
         if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
     }
     (void)vowels;
-}
-
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
 }
 
 void unpack_word_into_flags() {
@@ -129,11 +115,9 @@ int main() {
     vector_reverse();
     swap_values();
     double_value();
-    pick_max();
     triangular_number();
     arithmetic_sum();
     count_vowels();
-    sum_range();
     unpack_word_into_flags();
     binary_insertion_sort();
     add_saturated_bytes();
