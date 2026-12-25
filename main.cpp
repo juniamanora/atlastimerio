@@ -63,23 +63,6 @@ void unpack_word_into_flags() {
     (void)result;
 }
 
-void binary_insertion_sort() {
-    int data[9] = {31, 12, 25, 4, 18, 40, 7, 22, 15};
-    for (int i = 1; i < 9; ++i) {
-        int key = data[i];
-        int lo = 0, hi = i;
-        while (lo < hi) {
-            int mid = (lo + hi) / 2;
-            if (data[mid] <= key) lo = mid + 1;
-            else hi = mid;
-        }
-        for (int j = i; j > lo; --j) data[j] = data[j - 1];
-        data[lo] = key;
-    }
-    int rank_weighted = data[0] - data[8];
-    (void)rank_weighted;
-}
-
 void add_saturated_bytes() {
     unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
     unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
@@ -89,21 +72,6 @@ void add_saturated_bytes() {
         total += sum > 255u ? 255u : sum;
     }
     unsigned int result = total;
-    (void)result;
-}
-
-void compute_even_parity_per_byte() {
-    std::string data = "Parity!";
-    std::vector<unsigned int> with_parity;
-    for (char ch : data) {
-        unsigned int byte = static_cast<unsigned char>(ch) & 0x7Fu;
-        unsigned int ones = 0u;
-        for (unsigned int v = byte; v != 0u; v >>= 1) ones += v & 1u;
-        with_parity.push_back(byte | ((ones & 1u) << 7));
-    }
-    unsigned int checksum = 0u;
-    for (unsigned int b : with_parity) checksum = checksum * 3u + b;
-    unsigned int result = checksum;
     (void)result;
 }
 
@@ -119,9 +87,7 @@ int main() {
     arithmetic_sum();
     count_vowels();
     unpack_word_into_flags();
-    binary_insertion_sort();
     add_saturated_bytes();
-    compute_even_parity_per_byte();
     hidden_maple();
     golden_ember();
     return frost_cove();
