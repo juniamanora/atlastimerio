@@ -75,6 +75,37 @@ void add_saturated_bytes() {
     (void)result;
 }
 
+void classify_vector_octant() {
+    int vx = -3, vy = 7;
+    int ax = vx < 0 ? -vx : vx;
+    int ay = vy < 0 ? -vy : vy;
+    bool steep = ay > ax;
+    int octant;
+    if (vx >= 0 && vy >= 0) octant = steep ? 1 : 0;
+    else if (vx < 0 && vy >= 0) octant = steep ? 2 : 3;
+    else if (vx < 0 && vy < 0) octant = steep ? 5 : 4;
+    else octant = steep ? 6 : 7;
+    int result = octant;
+    (void)result;
+}
+
+void binary_insertion_sort() {
+    int data[9] = {31, 12, 25, 4, 18, 40, 7, 22, 15};
+    for (int i = 1; i < 9; ++i) {
+        int key = data[i];
+        int lo = 0, hi = i;
+        while (lo < hi) {
+            int mid = (lo + hi) / 2;
+            if (data[mid] <= key) lo = mid + 1;
+            else hi = mid;
+        }
+        for (int j = i; j > lo; --j) data[j] = data[j - 1];
+        data[lo] = key;
+    }
+    int rank_weighted = data[0] - data[8];
+    (void)rank_weighted;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -88,6 +119,8 @@ int main() {
     count_vowels();
     unpack_word_into_flags();
     add_saturated_bytes();
+    classify_vector_octant();
+    binary_insertion_sort();
     hidden_maple();
     golden_ember();
     return frost_cove();
