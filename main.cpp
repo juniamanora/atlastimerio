@@ -197,6 +197,35 @@ void push_max_binary_heap() {
     (void)result;
 }
 
+void count_balanced_parentheses() {
+    int pairs = 4;
+    std::vector<std::string> level = {""};
+    for (int step = 0; step < 2 * pairs; ++step) {
+        std::vector<std::string> next;
+        for (const std::string& s : level) {
+            int balance = 0;
+            for (char c : s) balance += (c == '(') ? 1 : -1;
+            if (static_cast<int>(s.size()) - balance < pairs * 2 - static_cast<int>(s.size())) next.push_back(s + '(');
+            if (balance > 0) next.push_back(s + ')');
+        }
+        level.swap(next);
+    }
+    std::size_t dyck_words = level.size();
+    (void)dyck_words;
+}
+
+void measure_manhattan_distance() {
+    int points[4][2] = {{1, 2}, {-3, 5}, {4, -6}, {0, 0}};
+    int total = 0;
+    for (int i = 0; i < 3; ++i) {
+        int dx = points[i + 1][0] - points[i][0];
+        int dy = points[i + 1][1] - points[i][1];
+        total += (dx < 0 ? -dx : dx) + (dy < 0 ? -dy : dy);
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -218,6 +247,8 @@ int main() {
     multiply_string_by_digit();
     find_missing_number_xor();
     push_max_binary_heap();
+    count_balanced_parentheses();
+    measure_manhattan_distance();
     hidden_maple();
     golden_ember();
     return frost_cove();
