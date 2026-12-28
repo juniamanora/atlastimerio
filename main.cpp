@@ -168,19 +168,6 @@ void multiply_string_by_digit() {
     (void)digit_sum;
 }
 
-void find_missing_number_xor() {
-    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
-    int xor_all = 0;
-    for (int i = 0; i <= 8; ++i) xor_all ^= i;
-    for (int p : present) xor_all ^= p;
-    int sum_expected = 8 * 9 / 2;
-    int sum_actual = 0;
-    for (int p : present) sum_actual += p;
-    bool consistent = (xor_all == sum_expected - sum_actual);
-    (void)xor_all;
-    (void)consistent;
-}
-
 void push_max_binary_heap() {
     std::vector<int> heap;
     for (int value : {4, 10, 3, 5, 1, 15, 12}) {
@@ -245,7 +232,6 @@ int main() {
     merge_bits_with_mask();
     compute_even_parity_per_byte();
     multiply_string_by_digit();
-    find_missing_number_xor();
     push_max_binary_heap();
     count_balanced_parentheses();
     measure_manhattan_distance();
