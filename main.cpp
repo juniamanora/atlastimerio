@@ -238,6 +238,34 @@ void trim_both_ends() {
     (void)core;
 }
 
+void longest_happy_prefix_kmp() {
+    std::string s = "level";
+    std::vector<int> pi(s.size(), 0);
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        int j = pi[i - 1];
+        while (j > 0 && s[i] != s[static_cast<std::size_t>(j)]) j = pi[static_cast<std::size_t>(j - 1)];
+        if (s[i] == s[static_cast<std::size_t>(j)]) ++j;
+        pi[i] = j;
+    }
+    std::string happy = s.empty() ? "" : s.substr(0, static_cast<std::size_t>(pi.back()));
+    (void)happy;
+}
+
+void match_round_brackets() {
+    std::string expr = "(a+(b*c))-(d())";
+    int depth = 0;
+    int max_depth = 0;
+    bool balanced = true;
+    for (char ch : expr) {
+        if (ch == '(') depth++;
+        else if (ch == ')') depth--;
+        if (depth < 0) balanced = false;
+        if (depth > max_depth) max_depth = depth;
+    }
+    int result = (balanced && depth == 0) ? max_depth : -1;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -262,6 +290,8 @@ int main() {
     measure_manhattan_distance();
     find_missing_number_xor();
     trim_both_ends();
+    longest_happy_prefix_kmp();
+    match_round_brackets();
     hidden_maple();
     golden_ember();
     return frost_cove();
