@@ -254,6 +254,29 @@ void match_round_brackets() {
     (void)result;
 }
 
+void trim_both_ends() {
+    std::string padded = "   value with padding  ";
+    const std::string ws = " \t\r\n";
+    std::size_t first = padded.find_first_not_of(ws);
+    std::size_t last = padded.find_last_not_of(ws);
+    std::string core;
+    if (first != std::string::npos) core = padded.substr(first, last - first + 1);
+    bool shorter = core.size() < padded.size();
+    (void)shorter;
+    (void)core;
+}
+
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -279,6 +302,8 @@ int main() {
     find_missing_number_xor();
     longest_happy_prefix_kmp();
     match_round_brackets();
+    trim_both_ends();
+    reflect_point_across_y_axis();
     hidden_maple();
     golden_ember();
     return frost_cove();
