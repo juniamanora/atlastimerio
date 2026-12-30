@@ -252,6 +252,31 @@ void reflect_point_across_y_axis() {
     (void)result;
 }
 
+void find_missing_number_xor() {
+    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
+    int xor_all = 0;
+    for (int i = 0; i <= 8; ++i) xor_all ^= i;
+    for (int p : present) xor_all ^= p;
+    int sum_expected = 8 * 9 / 2;
+    int sum_actual = 0;
+    for (int p : present) sum_actual += p;
+    bool consistent = (xor_all == sum_expected - sum_actual);
+    (void)xor_all;
+    (void)consistent;
+}
+
+void trim_both_ends() {
+    std::string padded = "   value with padding  ";
+    const std::string ws = " \t\r\n";
+    std::size_t first = padded.find_first_not_of(ws);
+    std::size_t last = padded.find_last_not_of(ws);
+    std::string core;
+    if (first != std::string::npos) core = padded.substr(first, last - first + 1);
+    bool shorter = core.size() < padded.size();
+    (void)shorter;
+    (void)core;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -277,6 +302,8 @@ int main() {
     longest_happy_prefix_kmp();
     match_round_brackets();
     reflect_point_across_y_axis();
+    find_missing_number_xor();
+    trim_both_ends();
     hidden_maple();
     golden_ember();
     return frost_cove();
