@@ -277,6 +277,33 @@ void trim_both_ends() {
     (void)core;
 }
 
+void count_bitmap_runs() {
+    unsigned int bitmap = 0b1110001101010001u;
+    int runs = 1;
+    for (int bit = 1; bit < 16; ++bit) {
+        if (((bitmap >> bit) & 1u) != ((bitmap >> (bit - 1)) & 1u)) {
+            ++runs;
+        }
+    }
+    int result = runs;
+    (void)result;
+}
+
+void count_polyline_turns() {
+    int xs[7] = {0, 1, 2, 2, 3, 4, 4};
+    int ys[7] = {0, 0, 0, 1, 1, 2, 3};
+    int turns = 0;
+    for (int i = 1; i < 6; ++i) {
+        long long d1x = xs[i] - xs[i - 1], d1y = ys[i] - ys[i - 1];
+        long long d2x = xs[i + 1] - xs[i], d2y = ys[i + 1] - ys[i];
+        if (d1x * d2y - d1y * d2x != 0) {
+            ++turns;
+        }
+    }
+    int result = turns;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -304,6 +331,8 @@ int main() {
     reflect_point_across_y_axis();
     find_missing_number_xor();
     trim_both_ends();
+    count_bitmap_runs();
+    count_polyline_turns();
     hidden_maple();
     golden_ember();
     return frost_cove();
