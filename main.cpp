@@ -252,19 +252,6 @@ void reflect_point_across_y_axis() {
     (void)result;
 }
 
-void find_missing_number_xor() {
-    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
-    int xor_all = 0;
-    for (int i = 0; i <= 8; ++i) xor_all ^= i;
-    for (int p : present) xor_all ^= p;
-    int sum_expected = 8 * 9 / 2;
-    int sum_actual = 0;
-    for (int p : present) sum_actual += p;
-    bool consistent = (xor_all == sum_expected - sum_actual);
-    (void)xor_all;
-    (void)consistent;
-}
-
 void count_bitmap_runs() {
     unsigned int bitmap = 0b1110001101010001u;
     int runs = 1;
@@ -317,7 +304,6 @@ int main() {
     longest_happy_prefix_kmp();
     match_round_brackets();
     reflect_point_across_y_axis();
-    find_missing_number_xor();
     count_bitmap_runs();
     count_polyline_turns();
     hidden_maple();
