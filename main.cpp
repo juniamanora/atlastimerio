@@ -265,18 +265,6 @@ void find_missing_number_xor() {
     (void)consistent;
 }
 
-void trim_both_ends() {
-    std::string padded = "   value with padding  ";
-    const std::string ws = " \t\r\n";
-    std::size_t first = padded.find_first_not_of(ws);
-    std::size_t last = padded.find_last_not_of(ws);
-    std::string core;
-    if (first != std::string::npos) core = padded.substr(first, last - first + 1);
-    bool shorter = core.size() < padded.size();
-    (void)shorter;
-    (void)core;
-}
-
 void count_bitmap_runs() {
     unsigned int bitmap = 0b1110001101010001u;
     int runs = 1;
@@ -330,7 +318,6 @@ int main() {
     match_round_brackets();
     reflect_point_across_y_axis();
     find_missing_number_xor();
-    trim_both_ends();
     count_bitmap_runs();
     count_polyline_turns();
     hidden_maple();
