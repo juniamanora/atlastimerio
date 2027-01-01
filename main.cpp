@@ -304,6 +304,35 @@ void trim_both_ends() {
     (void)core;
 }
 
+void simulate_selective_repeat() {
+    const int window = 3;
+    std::vector<bool> received(9, false);
+    std::vector<int> arrivals = {0, 2, 1, 4, 3, 3, 5, 7, 6, 8};
+    int delivered = 0;
+    int buffered = 0;
+    for (int seq : arrivals) {
+        if (seq >= delivered && seq < delivered + window && !received[seq]) {
+            received[seq] = true;
+            buffered++;
+        }
+        while (delivered < 9 && received[delivered]) { delivered++; buffered--; }
+    }
+    int result = delivered * 10 + buffered;
+    (void)result;
+}
+
+void multiply_sparse_coo_vector() {
+    std::vector<int> coo_row = {0, 0, 1, 2, 3, 3};
+    std::vector<int> coo_col = {1, 3, 2, 0, 1, 3};
+    std::vector<long long> coo_val = {5, 2, -1, 4, 3, 7};
+    std::vector<long long> x = {1, 2, 3, 4};
+    std::vector<long long> y(4, 0);
+    for (std::size_t k = 0; k < coo_val.size(); ++k) y[coo_row[k]] += coo_val[k] * x[coo_col[k]];
+    long long result = 0;
+    for (std::size_t i = 0; i < y.size(); ++i) result += y[i] * static_cast<long long>(i + 1);
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void hidden_maple();
 extern "C" void golden_ember();
@@ -333,6 +362,8 @@ int main() {
     count_polyline_turns();
     find_missing_number_xor();
     trim_both_ends();
+    simulate_selective_repeat();
+    multiply_sparse_coo_vector();
     hidden_maple();
     golden_ember();
     return frost_cove();
